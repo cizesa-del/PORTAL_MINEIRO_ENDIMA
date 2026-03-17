@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+:root {
+  --primary-color: #1a5c2a;
+  --primary-dark: #0f3d1c;
+  --primary-light: #2d7a40;
+  --secondary-color: #4caf50;
+  --secondary-light: #81c784;
+  --accent-color: #a5d6a7;
+  --background: #f4f6f5;
+  --surface: #ffffff;
+  --surface-secondary: #f0f4f1;
+  --text-primary: #1a2e1c;
+  --text-secondary: #4a6b4e;
+  --text-muted: #7a9b7e;
+  --border-color: #d1e4d3;
+  --shadow-sm: 0 1px 3px rgba(26, 92, 42, 0.08);
+  --shadow-md: 0 4px 16px rgba(26, 92, 42, 0.12);
+  --shadow-lg: 0 8px 32px rgba(26, 92, 42, 0.16);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--background);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Custom utilities */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+}
+
+.bg-gradient-hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-color) 50%, var(--primary-light) 100%);
+}
+
+.card-shadow {
+  box-shadow: var(--shadow-md);
+}
+
+.glass-effect {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: #1a3a2a !important;
+  border-radius: var(--radius-lg);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Animation utilities */
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(76, 175, 80, 0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e8f0e9 25%, #d4e8d6 50%, #e8f0e9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+.pulse-dot {
+  animation: pulse-green 2s infinite;
+}
+
+/* Table styling */
+.table-row-hover:hover {
+  background-color: var(--surface-secondary);
+  transition: background-color 0.15s ease;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   PORTAL DESIGN SYSTEM — Tipografia, justify e alinhamento global
+   Escopo: apenas elementos dentro de .portal-content (portal/layout.tsx)
+   Exceção obrigatória: /login usa layout separado — NUNCA é afectado
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────────────────────────────────
+   CLASSES UTILITÁRIAS EXPLÍCITAS
+   Podem ser aplicadas directamente em qualquer componente interno
+   ───────────────────────────────────────────────────────────────────── */
+
+.text-justify-enterprise {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  line-height: 1.72;
+  word-break: break-word;
+}
+
+.section-description {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  line-height: 1.68;
+}
+
+.section-copy {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  color: var(--text-secondary);
+  line-height: 1.70;
+}
+
+.content-copy {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  line-height: 1.75;
+}
+
+.card-copy {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.dashboard-copy {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  line-height: 1.68;
+  color: var(--text-muted);
+}
+
+.table-copy {
+  text-align: left;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   REGRAS GLOBAIS DE JUSTIFY PARA O PORTAL
+   Aplicam-se a todos os parágrafos dentro de .portal-content
+   ───────────────────────────────────────────────────────────────────── */
+
+/* text-sm (14px) e text-base (16px): parágrafos descritivos principais */
+.portal-content p.text-sm,
+.portal-content p.text-base {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+  line-height: 1.65;
+}
+
+/* text-xs com leading-relaxed ou leading-loose = texto corrido descritivo */
+/* Ex: mensagens de alerta, descrições de agendamento, notas de apoio      */
+.portal-content p.text-xs.leading-relaxed,
+.portal-content p.text-xs.leading-loose,
+.portal-content p.text-xs.leading-normal {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-justify: inter-word;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   EXCEPÇÕES — elementos que NÃO recebem justify
+   Curtos, funcionais, numéricos ou com overflow controlado
+   ───────────────────────────────────────────────────────────────────── */
+.portal-content nav p,
+.portal-content button p,
+.portal-content label p,
+.portal-content p.truncate,
+.portal-content p.whitespace-nowrap,
+.portal-content p.font-bold,
+.portal-content p.font-extrabold,
+.portal-content p[class*="text-2xl"],
+.portal-content p[class*="text-3xl"],
+.portal-content p[class*="text-4xl"],
+.portal-content p[class*="text-[10"],
+.portal-content p[class*="text-[11"],
+.no-justify {
+  text-align: left;
+  hyphens: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   LAYOUT E ALINHAMENTO INTERNO — Card, painel e métrica
+   ───────────────────────────────────────────────────────────────────── */
+
+/* Cabeçalho de card/painel: ícone + título + acção alinhados */
+.card-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  gap: 0.75rem;
+}
+
+.card-header-row .card-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+/* Métrica/KPI: hierarquia visual clara entre valor, label e sub */
+.metric-card-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.metric-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.metric-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.metric-sub {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Painéis que devem preencher a altura disponível */
+.panel-aligned {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.content-balanced {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   TIPOGRAFIA GLOBAL — line-height e letter-spacing consistentes
+   ───────────────────────────────────────────────────────────────────── */
+
+/* Títulos de secção dentro do portal */
+.portal-content h1,
+.portal-content h2,
+.portal-content h3 {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+/* Sub-títulos e legendas dentro de cards */
+.portal-content .card-subtitle,
+.portal-content .panel-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Texto de apoio em listas e timelines */
+.portal-content .support-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* ══════════════════════════════════════════════════════════════════════
+   ETAPA 2 — Novos utilitários e refinamentos de UI
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ─── Empty state ─────────────────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  gap: 0.75rem;
+}
+
+/* ─── Skeleton variations ─────────────────────────────────────────── */
+.skeleton-line {
+  height: 0.875rem;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, #eef3ef 25%, #ddeae0 50%, #eef3ef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+.skeleton-block {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #eef3ef 25%, #ddeae0 50%, #eef3ef 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* ─── Section divider with label ──────────────────────────────────── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+.section-divider span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ─── Data label ──────────────────────────────────────────────────── */
+.data-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+/* ─── Stat chip ───────────────────────────────────────────────────── */
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+/* ─── Filter chips ────────────────────────────────────────────────── */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  user-select: none;
+}
+
+.filter-chip-on {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.filter-chip-off {
+  background: var(--surface-secondary);
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+
+.filter-chip-off:hover {
+  background: #d9eedd;
+  border-color: rgba(26, 92, 42, 0.25);
+  color: var(--primary-color);
+}
+
+/* ─── Card lift hover ─────────────────────────────────────────────── */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ─── Table toolbar ───────────────────────────────────────────────── */
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1.25rem;
+  border-bottom: 1px solid #e8f0e9;
+  background: white;
+}
+
+/* ─── Active pulse for status dots ───────────────────────────────── */
+@keyframes pulse-active {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+  50%       { opacity: 0.8; box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+.dot-pulse-active {
+  animation: pulse-active 2.5s ease-in-out infinite;
+}
+
+/* ─── Select with chevron ─────────────────────────────────────────── */
+.select-arrow {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237a9b7e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.875rem;
+  padding-right: 2.25rem !important;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* ─── Loading overlay ─────────────────────────────────────────────── */
+.loading-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(2px);
+  border-radius: inherit;
+  z-index: 10;
+}
+
+/* ─── Page layout ─────────────────────────────────────────────────── */
+.page-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* ─── Leaflet improved ────────────────────────────────────────────── */
+.leaflet-container {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+}
+.leaflet-popup-content-wrapper {
+  padding: 0 !important;
+  overflow: hidden;
+}
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 220px;
+}
+
+/* ─── Text clamp ──────────────────────────────────────────────────── */
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ─── Section title accent bar ────────────────────────────────────── */
+.section-title-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+.section-title-bar::before {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 1.1rem;
+  background: var(--primary-color);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
